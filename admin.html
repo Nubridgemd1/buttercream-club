@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buttercream Club — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap">
+<style>
+  :root{
+    --cream:#FFF4E8;--cream2:#FFEAD7;--card:#fff;--berry:#FF4F87;--berry-dk:#E23A6E;
+    --mint:#49C6A2;--mint-dk:#2E9B7C;--gold:#FFC24B;--cocoa:#43262A;--cocoa2:#8A6A62;--line:#F3DAC6;
+    --shadow:0 18px 40px -18px rgba(120,60,50,.4);
+    --fd:'Fredoka',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif;--fs:'Pacifico',cursive;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--fb);font-size:16px;line-height:1.55}
+  h1,h2,h3{font-family:var(--fd);font-weight:600;margin:0;line-height:1.1}
+  .wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .btn{font-family:var(--fd);font-weight:600;border:none;cursor:pointer;border-radius:999px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px;font-size:1rem;text-decoration:none;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.sm{padding:8px 14px;font-size:.88rem}
+  .btn-pink{background:var(--berry);color:#fff;box-shadow:0 10px 20px -8px var(--berry-dk)}
+  .btn-cream{background:#fff;color:var(--cocoa);border:2px solid var(--line)}
+  .btn-mint{background:var(--mint);color:#063a2c}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .bar{background:var(--cocoa);color:#fff;position:sticky;top:0;z-index:20}
+  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+  .bar .brand{font-family:var(--fs);color:#fff;font-size:1.5rem}
+  .bar .brand span{color:#e9c8bd;font-family:var(--fd);font-size:.9rem;margin-left:6px}
+  .bar .right{display:flex;gap:8px;align-items:center}
+  .gate{max-width:380px;margin:12vh auto;background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);text-align:center}
+  .gate .brand{font-family:var(--fs);color:var(--berry);font-size:2rem}
+  input,select,textarea{width:100%;font-family:var(--fb);font-weight:600;font-size:1rem;color:var(--cocoa);background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:11px 13px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--berry)}
+  label{font-family:var(--fd);font-weight:600;font-size:.82rem;display:block;margin-bottom:5px;color:var(--cocoa)}
+  .field{margin-bottom:12px}
+  .hide{display:none!important}
+  .sync-banner{border-radius:14px;padding:12px 16px;font-weight:700;font-size:.9rem;margin:18px 0;display:flex;gap:10px;align-items:flex-start}
+  .sync-on{background:#e6f6ef;border:2px solid #b7e3cf;color:#17633f}
+  .sync-off{background:#fff4e0;border:2px solid #f3d7a3;color:#86591a}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+  .tab{font-family:var(--fd);font-weight:600;border:2px solid var(--line);background:#fff;color:var(--cocoa);border-radius:999px;padding:9px 18px;cursor:pointer}
+  .tab.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+  .panel{display:none}.panel.on{display:block}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+  .card h3{font-size:1.15rem;margin-bottom:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .flav{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:#fff}
+  .flav .prev{background:var(--cream2);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:8px;height:120px}
+  .flav .prev svg{height:104px}
+  .tagline{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .tagline label{display:flex;align-items:center;gap:6px;font-family:var(--fb);font-weight:700;font-size:.85rem;margin:0}
+  .tagline input{width:auto}
+  .colorrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .colorrow .c{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;font-weight:700;color:var(--cocoa2)}
+  .colorrow input[type=color]{width:42px;height:34px;padding:2px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer}
+  .flav-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--cocoa);color:#fff;font-family:var(--fd);font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);z-index:60;transition:transform .3s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .muted{color:var(--cocoa2);font-weight:600;font-size:.88rem}
+  .save-row{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--cream) 40%);padding:16px 0;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  @media(max-width:620px){.row,.row3{grid-template-columns:1fr}.flav{grid-template-columns:1fr}.flav .prev{height:140px}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="brand">Buttercream Club</div>
+  <p class="muted">Staff console</p>
+  <form id="gateForm" style="margin-top:14px">
+    <div class="field"><label for="pass">Passcode</label><input id="pass" type="password" required autofocus></div>
+    <button class="btn btn-pink" style="width:100%;justify-content:center" type="submit">Unlock</button>
+  </form>
+  <p class="muted" style="margin-top:12px;font-size:.78rem">Default passcode: <b>buttercream2026</b> — change it below once you're in.</p>
+</div>
+
+<div id="app" class="hide">
+  <div class="bar"><div class="wrap bar-in">
+    <div class="brand">Buttercream Club <span>admin</span></div>
+    <div class="right">
+      <a class="btn btn-cream sm" href="index.html" target="_blank">View site ↗</a>
+      <button class="btn btn-cream sm" onclick="ADMIN.lock()">Lock</button>
+    </div>
+  </div></div>
+
+  <div class="wrap" style="padding-block:18px 60px">
+    <div id="syncBanner"></div>
+    <div class="tabs">
+      <button class="tab on" data-t="flavors">Cupcakes &amp; prices</button>
+      <button class="tab" data-t="shop">Shop details</button>
+      <button class="tab" data-t="pay">Payments &amp; access</button>
+    </div>
+
+    <!-- FLAVORS -->
+    <div class="panel on" id="p-flavors">
+      <p class="muted">Edit any cupcake's name, description, price, dietary tags, availability and even its look. Changes go live on the website when you hit <b>Save</b>.</p>
+      <div id="flavList"></div>
+      <button class="btn btn-cream" onclick="ADMIN.addFlavor()">+ Add a cupcake</button>
+      <div class="save-row">
+        <button class="btn btn-cream" onclick="ADMIN.resetFlavors()">Reset to defaults</button>
+        <button class="btn btn-pink" onclick="ADMIN.saveFlavors()">Save cupcakes</button>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <div class="panel" id="p-shop">
+      <div class="card">
+        <h3>Brand</h3>
+        <div class="row">
+          <div class="field"><label>Shop name</label><input id="f_shopName"></div>
+          <div class="field"><label>Tagline</label><input id="f_tagline"></div>
+        </div>
+        <div class="field"><label>Hero blurb</label><textarea id="f_blurb" rows="2"></textarea></div>
+      </div>
+      <div class="card">
+        <h3>Contact &amp; address</h3>
+        <div class="row">
+          <div class="field"><label>Phone</label><input id="f_phone"></div>
+          <div class="field"><label>Address</label><input id="f_address"></div>
+        </div>
+        <label>Opening hours</label>
+        <div id="hoursEditor"></div>
+        <button class="btn btn-cream sm" onclick="ADMIN.addHour()" style="margin-top:8px">+ Add a row</button>
+      </div>
+      <div class="card">
+        <h3>Pricing rules</h3>
+        <div class="row3">
+          <div class="field"><label>Currency symbol</label><input id="f_currency" placeholder="$"></div>
+          <div class="field"><label>Decimals (2 for $, 0 for ₦)</label><input id="f_decimals" type="number" min="0" max="2"></div>
+          <div class="field"><label>Box size</label><input id="f_boxSize" type="number" min="1" max="24"></div>
+        </div>
+        <div class="field"><label>Full-box discount (%)</label><input id="f_boxDiscount" type="number" min="0" max="90" step="1"></div>
+      </div>
+      <div class="save-row"><button class="btn btn-pink" onclick="ADMIN.saveSettings()">Save shop details</button></div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="panel" id="p-pay">
+      <div class="card">
+        <h3>Payment gateway</h3>
+        <p class="muted">Paste a hosted <b>payment link</b> from Stripe, Paystack or Flutterwave. When set, the website's checkout "Pay securely" button sends customers there to pay. Leave blank to take reserved orders only (confirmed by phone).</p>
+        <div class="field"><label>Payment link</label><input id="f_payLink" placeholder="https://buy.stripe.com/…  or  https://paystack.shop/…"></div>
+        <p class="muted" style="font-size:.8rem">For a cart-aware checkout that charges the exact box total automatically, a short backend step is needed — ask your developer to wire Stripe Checkout or Paystack Inline.</p>
+        <button class="btn btn-pink sm" onclick="ADMIN.saveSettings()">Save payment link</button>
+      </div>
+      <div class="card">
+        <h3>Admin passcode</h3>
+        <div class="row">
+          <div class="field"><label>New passcode</label><input id="f_newpass" type="password" placeholder="At least 6 characters"></div>
+          <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-cream" onclick="ADMIN.changePass()">Update passcode</button></div>
+        </div>
+        <p class="muted" style="font-size:.8rem">The passcode is stored on this browser. Share the admin link + passcode only with staff.</p>
+      </div>
+      <div class="card">
+        <h3>Cross-device sync</h3>
+        <p class="muted" id="syncHelp"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/bc-sync.js"></script>
+<script src="assets/bc-cupcake.js"></script>
+<script src="assets/bc-data.js"></script>
+<script>
+window.ADMIN=(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s);};
+  var cupcake=window.bcCupcake;
+  var SET=Object.assign({},window.BC_DEFAULTS.settings);
+  var FLAVORS=window.BC_DEFAULTS.flavors.map(function(f){return Object.assign({},f);});
+  var PASS_KEY='bc_admin_pass';
+  var TAGS=[['best','Bestseller'],['new','New'],['gf','Gluten-free'],['v','Vegan']];
+
+  var tT; function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},2600);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // ---- gate ----
+  function pass(){ try{return localStorage.getItem(PASS_KEY)||'buttercream2026';}catch(e){return 'buttercream2026';} }
+  $('#gateForm').addEventListener('submit',function(e){ e.preventDefault();
+    if($('#pass').value===pass()){ enter(); } else { toast('Wrong passcode'); }
+  });
+  function enter(){ $('#gate').classList.add('hide'); $('#app').classList.remove('hide'); boot(); }
+  function lock(){ $('#app').classList.add('hide'); $('#gate').classList.remove('hide'); $('#pass').value=''; }
+
+  // ---- load live content ----
+  function boot(){
+    renderSyncBanner();
+    Promise.all([window.BCSync.get('settings'),window.BCSync.get('flavors')]).then(function(r){
+      if(r[0]&&typeof r[0]==='object') SET=Object.assign(SET,r[0]);
+      if(Array.isArray(r[1])&&r[1].length) FLAVORS=r[1];
+      fillSettings(); renderFlavors();
+    });
+    fillSettings(); renderFlavors();
+  }
+  function renderSyncBanner(){
+    var on=window.BCSync.configured();
+    $('#syncBanner').innerHTML='<div class="sync-banner '+(on?'sync-on':'sync-off')+'">'+(on
+      ? '✅ <div>Cross-device sync is <b>on</b>. Edits here update the website for every visitor on every device.</div>'
+      : '🔐 <div>Right now edits save to <b>this browser only</b>. To update the site from any device, add a Supabase key in <code>assets/bc-sync.js</code> (see SUPABASE-SETUP.sql). Until then, edit from the device that runs the shop.</div>')+'</div>';
+    $('#syncHelp').innerHTML=on?'Connected. You can edit from your phone, the shop tablet, anywhere — changes appear live.'
+      :'Not connected yet. Open <code>assets/bc-sync.js</code>, paste your Supabase project URL + anon key, and run <code>SUPABASE-SETUP.sql</code> once. Then this console updates every device.';
+  }
+
+  // ---- tabs ----
+  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.t);});
+  });});
+
+  // ---- settings form ----
+  function fillSettings(){
+    $('#f_shopName').value=SET.shopName||''; $('#f_tagline').value=SET.tagline||''; $('#f_blurb').value=SET.blurb||'';
+    $('#f_phone').value=SET.phone||''; $('#f_address').value=SET.address||'';
+    $('#f_currency').value=SET.currency||'$'; $('#f_decimals').value=(SET.decimals==null?2:SET.decimals);
+    $('#f_boxSize').value=SET.boxSize||6; $('#f_boxDiscount').value=Math.round((SET.boxDiscount||0)*100);
+    $('#f_payLink').value=SET.payLink||'';
+    renderHours();
+  }
+  function renderHours(){
+    $('#hoursEditor').innerHTML=(SET.hours||[]).map(function(h,i){
+      return '<div class="row" style="margin-bottom:8px"><input value="'+esc(h.d)+'" data-h="d" data-i="'+i+'" placeholder="Mon – Fri"><div style="display:flex;gap:8px"><input value="'+esc(h.h)+'" data-h="h" data-i="'+i+'" placeholder="8a – 6p"><button class="btn btn-cream sm" onclick="ADMIN.delHour('+i+')">✕</button></div></div>';
+    }).join('');
+    $('#hoursEditor').querySelectorAll('input').forEach(function(inp){ inp.addEventListener('input',function(){ SET.hours[+inp.dataset.i][inp.dataset.h]=inp.value; }); });
+  }
+  function addHour(){ SET.hours=SET.hours||[]; SET.hours.push({d:'',h:''}); renderHours(); }
+  function delHour(i){ SET.hours.splice(i,1); renderHours(); }
+
+  function collectSettings(){
+    SET.shopName=$('#f_shopName').value.trim(); SET.tagline=$('#f_tagline').value.trim(); SET.blurb=$('#f_blurb').value.trim();
+    SET.phone=$('#f_phone').value.trim(); SET.address=$('#f_address').value.trim();
+    SET.currency=$('#f_currency').value.trim()||'$'; SET.decimals=Math.max(0,Math.min(2,+$('#f_decimals').value||0));
+    SET.boxSize=Math.max(1,+$('#f_boxSize').value||6); SET.boxDiscount=Math.max(0,Math.min(90,+$('#f_boxDiscount').value||0))/100;
+    SET.payLink=$('#f_payLink').value.trim();
+  }
+  function saveSettings(){ collectSettings();
+    toast('Saving…');
+    window.BCSync.set('settings',SET).then(function(ok){ toast(ok?'Saved — live on every device':'Saved on this device'); renderSyncBanner(); });
+  }
+
+  // ---- flavors editor ----
+  function renderFlavors(){
+    $('#flavList').innerHTML=FLAVORS.map(function(f,i){
+      var tags=TAGS.map(function(t){return '<label><input type="checkbox" data-tag="'+t[0]+'" data-i="'+i+'" '+((f.tag||[]).indexOf(t[0])>=0?'checked':'')+'> '+t[1]+'</label>';}).join('');
+      return '<div class="flav">'+
+        '<div><div class="prev" id="prev'+i+'">'+cupcake(f)+'</div></div>'+
+        '<div>'+
+          '<div class="flav-head"><input value="'+esc(f.name)+'" data-k="name" data-i="'+i+'" style="font-family:var(--fd);font-weight:600">'+
+          '<button class="btn btn-cream sm" onclick="ADMIN.delFlavor('+i+')">Delete</button></div>'+
+          '<div class="field"><textarea rows="2" data-k="desc" data-i="'+i+'">'+esc(f.desc)+'</textarea></div>'+
+          '<div class="row3">'+
+            '<div class="field" style="margin:0"><label>Price</label><input type="number" step="0.01" min="0" value="'+f.price+'" data-k="price" data-i="'+i+'"></div>'+
+            '<div class="field" style="margin:0"><label>Topping</label><select data-k="topType" data-i="'+i+'">'+['cherry','sprinkles','drizzle'].map(function(x){return '<option '+(x===f.topType?'selected':'')+'>'+x+'</option>';}).join('')+'</select></div>'+
+            '<div class="field" style="margin:0;display:flex;align-items:flex-end"><label style="display:flex;align-items:center;gap:6px;font-family:var(--fb);font-weight:700"><input type="checkbox" data-k="soldout" data-i="'+i+'" '+(f.soldout?'checked':'')+' style="width:auto"> Sold out</label></div>'+
+          '</div>'+
+          '<div class="tagline">'+tags+'</div>'+
+          '<div class="colorrow">'+
+            colorPick(i,'frost','Frosting')+colorPick(i,'frostDark','Shade')+colorPick(i,'liner','Liner')+colorPick(i,'linerDk','Liner dark')+colorPick(i,'top','Topping')+
+          '</div>'+
+        '</div></div>';
+    }).join('');
+    bindFlavorInputs();
+  }
+  function colorPick(i,k,label){ return '<div class="c"><input type="color" value="'+(FLAVORS[i][k]||'#ffffff')+'" data-k="'+k+'" data-i="'+i+'">'+label+'</div>'; }
+  function bindFlavorInputs(){
+    $('#flavList').querySelectorAll('[data-k]').forEach(function(el){
+      var ev=(el.type==='checkbox'||el.tagName==='SELECT'||el.type==='color')?'change':'input';
+      el.addEventListener(ev,function(){
+        var i=+el.dataset.i, k=el.dataset.k;
+        if(k==='soldout') FLAVORS[i].soldout=el.checked;
+        else if(k==='price') FLAVORS[i].price=+el.value||0;
+        else FLAVORS[i][k]=el.value;
+        if(['frost','frostDark','liner','linerDk','top','topType'].indexOf(k)>=0){ FLAVORS[i].linerDk=FLAVORS[i].linerDk||FLAVORS[i].liner; $('#prev'+i).innerHTML=cupcake(FLAVORS[i]); }
+      });
+    });
+    $('#flavList').querySelectorAll('[data-tag]').forEach(function(cb){
+      cb.addEventListener('change',function(){ var i=+cb.dataset.i, t=cb.dataset.tag; FLAVORS[i].tag=FLAVORS[i].tag||[];
+        var idx=FLAVORS[i].tag.indexOf(t); if(cb.checked&&idx<0)FLAVORS[i].tag.push(t); if(!cb.checked&&idx>=0)FLAVORS[i].tag.splice(idx,1);
+      });
+    });
+  }
+  function addFlavor(){ FLAVORS.push({name:'New Cupcake',desc:'A short, mouth-watering description.',price:4.75,tag:[],soldout:false,frost:'#FF9DB8',frostDark:'#EF7AA0',liner:'#E23A6E',linerDk:'#B22A54',top:'#F0344B',topType:'cherry'}); renderFlavors(); window.scrollTo(0,document.body.scrollHeight); }
+  function delFlavor(i){ FLAVORS.splice(i,1); renderFlavors(); }
+  function saveFlavors(){ toast('Saving…'); window.BCSync.set('flavors',FLAVORS).then(function(ok){ toast(ok?'Cupcakes saved — live on every device':'Saved on this device'); renderSyncBanner(); }); }
+  function resetFlavors(){ FLAVORS=window.BC_DEFAULTS.flavors.map(function(f){return Object.assign({},f);}); renderFlavors(); window.BCSync.set('flavors',FLAVORS); toast('Reset to the original eight'); }
+
+  function changePass(){ var n=$('#f_newpass').value.trim(); if(n.length<6){toast('Use at least 6 characters');return;} try{localStorage.setItem(PASS_KEY,n);}catch(e){} $('#f_newpass').value=''; toast('Passcode updated on this device'); }
+
+  return { lock:lock, saveSettings:saveSettings, saveFlavors:saveFlavors, resetFlavors:resetFlavors, addFlavor:addFlavor, delFlavor:delFlavor, addHour:addHour, delHour:delHour, changePass:changePass };
+})();
+</script>
+</body>
+</html>

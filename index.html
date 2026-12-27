@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buttercream Club — Hand-piped cupcakes</title>
+<meta name="description" content="Buttercream Club — a tiny neighborhood cupcakery. Small-batch, hand-piped cupcakes made with real butter and vanilla bean. Build a box and order online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buttercream Club — Hand-piped cupcakes">
+<meta property="og:description" content="Small cakes, big joy. Build a box of six and order online.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:alt" content="A box of Buttercream Club cupcakes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Pacifico&display=swap">
+<style>
+  :root{
+    --cream:#FFF4E8; --cream2:#FFEAD7; --card:#FFFFFF;
+    --berry:#FF4F87; --berry-dk:#E23A6E; --cherry:#F0344B;
+    --mint:#49C6A2; --mint-dk:#2E9B7C; --gold:#FFC24B; --grape:#8A6BE6; --sky:#4FB2F0;
+    --cocoa:#43262A; --cocoa2:#8A6A62; --line:#F3DAC6;
+    --shadow:0 18px 40px -18px rgba(120,60,50,.45);
+    --radius:22px;
+    --font-display:'Fredoka',system-ui,sans-serif;
+    --font-body:'Nunito',system-ui,sans-serif;
+    --font-script:'Pacifico',cursive;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--font-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001s!important;transition-duration:.001s!important}}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+  .btn{font-family:var(--font-display);font-weight:600;font-size:1.02rem;border:none;cursor:pointer;border-radius:999px;padding:14px 26px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s;white-space:nowrap}
+  .btn:active{transform:scale(.96)}
+  .btn.sm{padding:10px 16px;font-size:.92rem}
+  .btn.wide{width:100%}
+  .btn-pink{background:var(--berry);color:#fff;box-shadow:0 10px 22px -8px var(--berry-dk)}
+  .btn-pink:hover{transform:translateY(-2px);box-shadow:0 16px 28px -8px var(--berry-dk)}
+  .btn-cream{background:#fff;color:var(--cocoa);box-shadow:0 8px 18px -10px rgba(120,60,50,.5);border:2px solid var(--line)}
+  .btn-cream:hover{transform:translateY(-2px)}
+  .btn-mint{background:var(--mint);color:#063a2c;box-shadow:0 10px 22px -8px var(--mint-dk)}
+  .btn-mint:hover{transform:translateY(-2px)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .eyebrow{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--berry-dk)}
+
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(255,244,232,.88);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
+  .brand{font-family:var(--font-script);font-size:1.7rem;color:var(--berry);display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1}
+  .brand .dot{width:30px;height:30px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-family:var(--font-display);font-weight:500;text-decoration:none;font-size:1rem;color:var(--cocoa);opacity:.85}
+  .nav-links a:hover{opacity:1;color:var(--berry-dk)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .cart-btn{position:relative;background:var(--berry);color:#fff;border:none;cursor:pointer;border-radius:999px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -8px var(--berry-dk)}
+  .cart-btn .count{position:absolute;top:-4px;right:-4px;background:var(--cocoa);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.7rem;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--cream)}
+  .burger{display:none;background:none;border:2px solid var(--line);border-radius:12px;width:46px;height:46px;cursor:pointer;color:var(--cocoa);align-items:center;justify-content:center}
+  @media(max-width:860px){
+    .nav-links{position:fixed;inset:0 0 0 auto;width:min(80vw,300px);flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;background:var(--cream);padding:40px;transform:translateX(110%);transition:transform .3s;box-shadow:var(--shadow)}
+    .nav-links.open{transform:none}
+    .nav-links a{font-size:1.4rem}
+    .burger{display:flex}
+  }
+
+  .hero{position:relative;overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-block:52px 40px}
+  .hero h1{font-size:clamp(2.7rem,7.2vw,5.2rem);font-weight:700}
+  .hero h1 .sw{color:var(--berry);display:inline-block}
+  .hero-copy{min-width:0}
+  .hero p.lede{font-size:1.18rem;max-width:min(30ch,100%);color:var(--cocoa);margin:20px 0 28px;font-weight:600}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .trust{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap;color:var(--cocoa2);font-weight:700;font-size:.9rem}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+  .hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px}
+  .hero-cake{width:min(86%,360px);filter:drop-shadow(0 26px 30px rgba(190,60,90,.3));animation:bob 4.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+  .blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5;z-index:-1}
+  .badge-float{position:absolute;background:#fff;border:2px solid var(--line);border-radius:16px;padding:9px 14px;box-shadow:var(--shadow);font-family:var(--font-display);font-weight:600;font-size:.86rem;display:flex;align-items:center;gap:8px}
+
+  .marquee{background:var(--cocoa);color:var(--cream);overflow:hidden;white-space:nowrap;border-block:3px solid var(--berry)}
+  .marquee .track{display:inline-flex;will-change:transform;animation:slide 26s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee span{font-family:var(--font-display);font-weight:600;font-size:1.05rem;padding:14px 0;letter-spacing:.04em}
+  .marquee b{color:var(--gold);padding-inline:22px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* reel */
+  .reel{padding-block:56px 60px;background:linear-gradient(180deg,var(--cream),#fff)}
+  .reel-track{display:flex;gap:16px;width:max-content;animation:reelslide 40s linear infinite}
+  .reel:hover .reel-track{animation-play-state:paused}
+  @keyframes reelslide{to{transform:translateX(-50%)}}
+  .reel-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .reel-photo{width:clamp(220px,32vw,300px);aspect-ratio:4/3;border-radius:20px;object-fit:cover;flex:none;border:4px solid #fff;box-shadow:var(--shadow)}
+  @media (prefers-reduced-motion:reduce){.reel-row{overflow-x:auto;-webkit-overflow-scrolling:touch}.reel-track{animation:none}}
+
+  section{padding-block:64px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 42px}
+  .sec-head h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+  .sec-head p{color:var(--cocoa2);font-weight:600;margin:12px 0 0}
+
+  .flavor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .flavor{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;text-align:center;position:relative;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;display:flex;flex-direction:column}
+  .flavor:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .flavor.sold{opacity:.72}
+  .flavor .cake-wrap{height:132px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px}
+  .flavor .cake-wrap svg{height:132px;width:auto;transition:transform .25s}
+  .flavor:hover .cake-wrap svg{transform:rotate(-4deg) scale(1.05)}
+  .flavor h3{font-size:1.28rem;margin-bottom:4px}
+  .flavor .desc{font-size:.92rem;color:var(--cocoa2);font-weight:600;min-height:44px}
+  .flavor .price{font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:var(--cocoa);margin:12px 0}
+  .flavor .price small{font-size:.72rem;color:var(--cocoa2);font-weight:600}
+  .flavor .acts{display:flex;gap:8px;margin-top:auto}
+  .flavor .acts .btn{flex:1}
+  .tags{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+  .tag{font-family:var(--font-display);font-weight:600;font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--berry);border-radius:999px;padding:3px 9px}
+  .tag.gf{background:var(--mint-dk)} .tag.v{background:var(--grape)} .tag.new{background:var(--sky)} .tag.best{background:var(--gold);color:#5a3b00} .tag.sold{background:var(--cocoa)}
+
+  .box-sec{background:linear-gradient(180deg,var(--cream2),#ffdfc6)}
+  .builder{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+  .picker{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+  .picker h3{font-size:1.3rem;margin-bottom:4px}
+  .pick-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .pick{display:flex;align-items:center;gap:13px;padding:9px;border:2px solid var(--line);border-radius:16px;background:var(--cream);transition:border-color .15s}
+  .pick:hover{border-color:var(--berry)}
+  .pick svg{height:50px;width:auto;flex:none}
+  .pick .nm{flex:1;min-width:0}
+  .pick .nm b{font-family:var(--font-display);font-weight:600;display:block;font-size:1rem}
+  .pick .nm span{font-size:.82rem;color:var(--cocoa2);font-weight:600}
+  .add-mini{background:var(--cream2);border:2px solid var(--line);color:var(--cocoa);font-family:var(--font-display);font-weight:600;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.9rem;transition:transform .15s,background .15s;white-space:nowrap}
+  .add-mini:hover{background:var(--berry);color:#fff;border-color:var(--berry);transform:scale(1.04)}
+  .box-panel{position:sticky;top:90px;background:var(--cocoa);color:var(--cream);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .box-panel h3{color:#fff;font-size:1.4rem}
+  .box-panel .sub{color:#e9c8bd;font-weight:600;font-size:.88rem;margin-top:3px}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+  .slot{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.07);border:2px dashed rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s;position:relative}
+  .slot.full{border-style:solid;border-color:transparent;background:rgba(255,255,255,.12)}
+  .slot.full:hover{transform:scale(1.05)}
+  .slot svg{height:62px;width:auto}
+  .slot .x{position:absolute;top:3px;right:5px;font-size:.8rem;opacity:0;transition:opacity .15s;color:#fff}
+  .slot.full:hover .x{opacity:.9}
+  .slot .plus{font-family:var(--font-display);font-size:1.6rem;color:rgba(255,255,255,.4)}
+  .box-total{display:flex;align-items:baseline;justify-content:space-between;border-top:2px dashed rgba(255,255,255,.2);padding-top:14px;margin-top:4px}
+  .box-total .big{font-family:var(--font-display);font-weight:700;font-size:2rem;color:#fff}
+  .box-total .save{color:var(--mint);font-weight:800;font-size:.85rem}
+  .box-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .box-actions .btn{flex:1}
+
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+  .story .copy p{color:var(--cocoa);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+  .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+  .stat .n{font-family:var(--font-display);font-weight:700;font-size:2.1rem;color:var(--berry);line-height:1}
+  .stat .l{font-weight:700;font-size:.82rem;color:var(--cocoa2);margin-top:4px}
+  .story-art{background:radial-gradient(circle at 50% 40%,#fff,var(--cream2));border:2px solid var(--line);border-radius:30px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px;place-items:center}
+  .story-art svg{height:120px}
+
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .review{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+  .review .stars{font-size:1.1rem}
+  .review p{font-weight:600;margin:10px 0 16px}
+  .review .who{display:flex;align-items:center;gap:11px}
+  .avatar{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:#fff}
+  .review .who b{font-family:var(--font-display);font-weight:600;display:block}
+  .review .who span{font-size:.8rem;color:var(--cocoa2);font-weight:700}
+
+  .visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+  .info-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:24px}
+  .hours{list-style:none;padding:0;margin:14px 0 0}
+  .hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1.5px dashed var(--line);font-weight:700}
+  .hours li:last-child{border:none}
+  .hours .cl{color:var(--cocoa2)}
+  .addr{margin-top:16px;font-weight:700;line-height:1.5}
+  .addr .muted{color:var(--cocoa2);font-weight:600}
+  form .field{margin-bottom:14px}
+  label{font-family:var(--font-display);font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--cocoa);background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--berry)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* share */
+  .share-strip{background:var(--cocoa);color:#fff;border-radius:26px;padding:34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .share-strip h2{color:#fff}
+  .share-strip p{color:#e9c8bd;font-weight:600;margin:0;max-width:40ch}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .share-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:600;border:none;cursor:pointer;border-radius:999px;padding:12px 18px;color:#fff;text-decoration:none;font-size:.95rem;transition:transform .15s}
+  .share-btn:hover{transform:translateY(-2px)}
+  .s-wa{background:#25D366;color:#063a24}.s-fb{background:#1877F2}.s-x{background:#111}.s-mail{background:var(--berry)}.s-copy{background:#fff;color:var(--cocoa)}
+
+  footer{background:var(--cocoa);color:var(--cream);padding-block:48px 30px;margin-top:10px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:30px}
+  footer .brand{color:#fff}
+  footer h4{font-family:var(--font-display);font-weight:600;font-size:1rem;margin:0 0 12px;color:#fff}
+  footer a{display:block;color:#eacdc2;text-decoration:none;font-weight:600;padding:4px 0;font-size:.95rem}
+  footer a:hover{color:var(--berry)}
+  .news{display:flex;gap:8px;margin-top:10px}
+  .news input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+  .news input::placeholder{color:#d8b9ae}
+  .foot-base{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d8b9ae;font-weight:600;font-size:.85rem}
+  .foot-base a{display:inline;color:#d8b9ae}
+
+  /* cart drawer */
+  .drawer-bg{position:fixed;inset:0;background:rgba(40,20,22,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+  .drawer-bg.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:91;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:2px solid var(--line)}
+  .drawer-head h3{font-size:1.35rem}
+  .icon-btn{background:#fff;border:2px solid var(--line);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:1.1rem;color:var(--cocoa);display:flex;align-items:center;justify-content:center}
+  .drawer-body{flex:1;overflow-y:auto;padding:18px 22px}
+  .citem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px dashed var(--line)}
+  .citem svg{height:54px;width:auto;flex:none}
+  .citem .ci-nm{flex:1;min-width:0}
+  .citem .ci-nm b{font-family:var(--font-display);font-weight:600;display:block;font-size:1rem}
+  .citem .ci-nm span{font-size:.85rem;color:var(--cocoa2);font-weight:700}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:var(--font-display);font-weight:700;color:var(--cocoa);font-size:1rem;line-height:1}
+  .qty b{min-width:18px;text-align:center;font-family:var(--font-display)}
+  .cart-empty{text-align:center;color:var(--cocoa2);font-weight:700;padding:50px 20px}
+  .drawer-foot{padding:18px 22px;border-top:2px solid var(--line);background:#fff}
+  .sum-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+  .sum-row.big{font-family:var(--font-display);font-size:1.3rem}
+  .sum-row .save{color:var(--mint-dk)}
+  .muted-note{font-size:.8rem;color:var(--cocoa2);font-weight:600;margin:10px 0 0;text-align:center}
+  .pay-note{background:var(--cream2);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:.84rem;font-weight:600;color:var(--cocoa);margin-bottom:12px}
+  .back-link{background:none;border:none;color:var(--berry-dk);font-family:var(--font-display);font-weight:600;cursor:pointer;padding:0;margin-bottom:12px;font-size:.95rem}
+
+  :focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:6px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);background:var(--cocoa);color:#fff;font-family:var(--font-display);font-weight:600;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);z-index:99;transition:transform .35s cubic-bezier(.34,1.56,.64,1);display:flex;gap:9px;align-items:center;max-width:90vw}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr;text-align:center;padding-block:34px 20px}
+    .hero p.lede{margin-inline:auto}.hero .cta-row,.hero .trust{justify-content:center}
+    .hero-art{order:-1;min-height:260px}
+    .builder,.story,.visit{grid-template-columns:1fr}
+    .box-panel{position:static}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){
+    body{font-size:16px}
+    .slots{gap:9px}.foot-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+    .flavor .acts{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" id="brandName">
+      <svg class="dot" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF4F87"/><circle cx="20" cy="20" r="20" fill="url(#g)"/><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#ff9dba"/><stop offset="1" stop-color="#FF4F87"/></radialGradient></defs><path d="M12 24c3-1 5 1 8 0s5-1 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="13" r="2.4" fill="#fff"/></svg>
+      Buttercream Club
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#flavors">Flavors</a>
+      <a href="#build">Build a Box</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">Hand-piped · baked fresh daily · est. 2019</span>
+      <h1>Small cakes.<br><span class="sw">Big joy.</span></h1>
+      <p class="lede" id="heroBlurb">A tiny neighborhood cupcakery running on real butter, vanilla bean, and absolutely no shortcuts.</p>
+      <div class="cta-row">
+        <a href="#build" class="btn btn-pink">🧁 Build your box</a>
+        <a href="#flavors" class="btn btn-cream">See the flavors</a>
+      </div>
+      <div class="trust"><span class="stars" aria-hidden="true">★★★★★</span><span>4.9 from 2,300+ sweet reviews</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="blob" style="width:260px;height:260px;background:var(--berry);top:10%;left:12%"></div>
+      <div class="blob" style="width:180px;height:180px;background:var(--mint);bottom:6%;right:10%"></div>
+      <div id="heroCake" class="hero-cake"></div>
+      <div class="badge-float" style="top:12%;right:2%">🍓 Fresh strawberry</div>
+      <div class="badge-float" style="bottom:14%;left:0">✨ Made this morning</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- LIVE PHOTO REEL -->
+<div class="reel">
+  <div class="wrap sec-head" style="margin-bottom:26px">
+    <span class="eyebrow">Straight from the case</span>
+    <h2>Today at the counter</h2>
+  </div>
+  <div class="reel-row"><div class="reel-track" id="reelTrack"></div></div>
+</div>
+
+<section id="flavors">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The lineup</span>
+      <h2>Eight flavors we'd pick a fight over</h2>
+      <p>Baked in small batches, piped to order. <b>Order now</b> to drop one in your bag, or add it to a box of six.</p>
+    </div>
+    <div class="flavor-grid" id="flavorGrid"></div>
+  </div>
+</section>
+
+<section id="build" class="box-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The signature move</span>
+      <h2>Build a box of six</h2>
+      <p id="boxIntro">Mix and match any six. Club price knocks 10% off a full box — fill it up and the confetti is on us.</p>
+    </div>
+    <div class="builder">
+      <div class="picker">
+        <h3>Pick your six</h3>
+        <p style="color:var(--cocoa2);font-weight:600;margin:0">One tap adds it. Tap a cupcake in the box to take it out.</p>
+        <div class="pick-list" id="pickList"></div>
+      </div>
+      <aside class="box-panel" aria-live="polite">
+        <h3>Your box</h3>
+        <div class="sub" id="boxSub">0 of 6 picked — room for more!</div>
+        <div class="slots" id="slots"></div>
+        <div class="box-total">
+          <div><div class="save" id="boxSave">&nbsp;</div><div style="font-weight:700;color:#e9c8bd;font-size:.85rem" id="boxCount">Empty box</div></div>
+          <div class="big" id="boxPrice">$0.00</div>
+        </div>
+        <div class="box-actions">
+          <button class="btn btn-mint" id="surprise">🎲 Surprise me</button>
+          <button class="btn btn-pink" id="addBox" disabled>Add box to bag</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <div class="copy">
+      <span class="eyebrow">Our story</span>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,2.9rem);margin:10px 0 16px">It started with one stubborn vanilla recipe</h2>
+      <p>In 2019 we opened a four-stool shop on Maple Lane with a single oven and a rule we still keep: if we wouldn't eat the whole thing ourselves, it doesn't go in the case. We weigh our flour, brown our own butter, and scrape real vanilla beans by hand — every single morning.</p>
+      <p>These days the line's a little longer, but the cupcakes are still piped one swirl at a time.</p>
+      <div class="stats">
+        <div class="stat"><div class="n" id="s1">0</div><div class="l">Cupcakes piped</div></div>
+        <div class="stat"><div class="n">8</div><div class="l">Signature flavors</div></div>
+        <div class="stat"><div class="n">4.9★</div><div class="l">Across 2,300 reviews</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Real butter, always</div></div>
+      </div>
+    </div>
+    <div class="story-art" id="storyArt" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,#fff,var(--cream))">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Crumb reviews</span><h2>People get a little emotional</h2></div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Come say hi</span><h2>Visit the shop or reserve a pickup</h2></div>
+    <div class="visit">
+      <div class="info-card">
+        <h3 style="font-size:1.3rem" id="shopTitle">Maple Lane shop</h3>
+        <ul class="hours" id="hoursList"></ul>
+        <div class="addr">
+          <span id="addrLine">14 Maple Lane, Garden District</span><br>
+          <span class="muted">Pickup &amp; walk-ins · free sprinkles for kids</span><br>
+          <span class="muted" id="phone">(555) 283-2253</span>
+        </div>
+        <button class="btn btn-cream sm" id="copyPhone" style="margin-top:14px">📋 Copy number</button>
+      </div>
+      <div class="info-card">
+        <h3 style="font-size:1.3rem">Quick order</h3>
+        <p style="color:var(--cocoa2);font-weight:600;margin:4px 0 16px">Grab a flavor and check out in a tap — or build a full box above.</p>
+        <div class="flavor-grid" id="miniGrid" style="grid-template-columns:1fr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section>
+  <div class="wrap">
+    <div class="share-strip">
+      <span class="eyebrow" style="color:var(--gold)">Spread the sweetness</span>
+      <h2>Know someone who needs a cupcake?</h2>
+      <p>(Everyone needs a cupcake.) Share Buttercream Club — it takes one tap.</p>
+      <div class="share-row">
+        <a class="share-btn s-wa" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-btn s-fb" id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+        <a class="share-btn s-x" id="sh-x" target="_blank" rel="noopener">X</a>
+        <a class="share-btn s-mail" id="sh-mail">Email</a>
+        <button class="share-btn s-copy" id="sh-copy">🔗 Copy link</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">Buttercream Club</a>
+        <p style="color:#d8b9ae;font-weight:600;margin-top:10px;max-width:28ch">Small-batch cupcakes, hand-piped on Maple Lane since 2019.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#flavors">Flavors</a><a href="#build">Build a box</a><a href="#visit">Pickup &amp; hours</a></div>
+      <div><h4>Club</h4><a href="#story">Our story</a><a href="#visit">Catering</a><a href="#build">Gift boxes</a></div>
+      <div>
+        <h4>Join the Club</h4>
+        <p style="color:#d8b9ae;font-weight:600;margin:0 0 4px;font-size:.9rem">A flavor drop + a secret discount, once a month.</p>
+        <form class="news" id="newsForm"><input id="news-email" type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn btn-pink sm" type="submit">Join</button></form>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Buttercream Club · A sweeter kind of corner shop</span>
+      <span>Made with real butter 🧈 · <a href="admin.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART / CHECKOUT DRAWER -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your order">
+  <div class="drawer-head"><h3 id="drawerTitle">Your bag</h3><button class="icon-btn" id="closeDrawer" aria-label="Close">✕</button></div>
+
+  <div class="drawer-body" id="cartBody">
+    <div id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">Your bag is empty — go pick some cupcakes! 🧁</div>
+  </div>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="sum-row"><span>Subtotal</span><b id="cartSubtotal">$0.00</b></div>
+    <div class="sum-row save" id="cartSaveRow" hidden><span>Box club discount</span><b id="cartSave">-$0.00</b></div>
+    <div class="sum-row big"><span>Total</span><b id="cartTotal">$0.00</b></div>
+    <button class="btn btn-pink wide" id="toCheckout" style="margin-top:12px">Proceed to checkout</button>
+  </div>
+
+  <div class="drawer-body" id="checkoutBody" hidden>
+    <button class="back-link" id="backToCart">← Back to bag</button>
+    <div class="pay-note" id="payNote"></div>
+    <form id="checkoutForm">
+      <div class="row2">
+        <div class="field"><label for="co-name">Name</label><input id="co-name" required placeholder="Ada B."></div>
+        <div class="field"><label for="co-phone">Phone</label><input id="co-phone" required placeholder="(555) 000-0000"></div>
+      </div>
+      <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" required placeholder="you@email.com"></div>
+      <div class="row2">
+        <div class="field"><label for="co-fulfil">How</label><select id="co-fulfil"><option>Pickup at shop</option><option>Local delivery</option></select></div>
+        <div class="field"><label for="co-date">When</label><input id="co-date" type="date"></div>
+      </div>
+      <div class="field"><label for="co-note">Notes (optional)</label><textarea id="co-note" rows="2" placeholder="Birthday candles, extra sprinkles…"></textarea></div>
+      <div class="sum-row big" style="margin:4px 0 12px"><span>To pay</span><b id="coTotal">$0.00</b></div>
+      <button class="btn btn-pink wide" type="submit" id="payBtn">Pay securely →</button>
+      <button class="btn btn-cream wide" type="button" id="reservePay" style="margin-top:10px">Reserve &amp; pay at pickup</button>
+    </form>
+  </div>
+
+  <div class="drawer-body" id="doneBody" hidden style="text-align:center">
+    <div style="font-size:3rem;margin:30px 0 10px">🧁🎉</div>
+    <h3 id="doneTitle" style="font-size:1.5rem">Order placed!</h3>
+    <p style="color:var(--cocoa2);font-weight:600" id="doneMsg"></p>
+    <button class="btn btn-pink wide" id="doneClose" style="margin-top:16px">Keep browsing</button>
+  </div>
+</aside>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script src="assets/bc-sync.js"></script>
+<script src="assets/bc-cupcake.js"></script>
+<script src="assets/bc-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,el){return (el||document).querySelector(s);};
+  var cupcake = window.bcCupcake, TAGMAP = window.BC_TAGMAP, SPRINKLES = window.BC_SPRINKLES;
+
+  // ---- live content (defaults now, overridden by BCSync) ----
+  var SET = Object.assign({}, window.BC_DEFAULTS.settings);
+  var FLAVORS = window.BC_DEFAULTS.flavors.map(function(f){return Object.assign({},f);});
+
+  function money(n){
+    var s=SET.currency||'$', d=(SET.decimals==null?2:+SET.decimals);
+    return s + (d>0 ? Number(n).toFixed(d) : Math.round(n).toLocaleString());
+  }
+
+  // ---- cart ----
+  var cart = {}; // flavorIndex -> qty
+  function cartCount(){ var n=0; for(var k in cart) n+=cart[k]; return n; }
+  function addToCart(i,q){ cart[i]=(cart[i]||0)+(q||1); syncCartBtn(); renderCart(); }
+  function setQty(i,q){ if(q<=0) delete cart[i]; else cart[i]=q; syncCartBtn(); renderCart(); }
+  function cartSubtotal(){ var t=0; for(var k in cart) t+=FLAVORS[k].price*cart[k]; return t; }
+  function boxDiscount(){
+    // 10% off every complete group of boxSize cupcakes
+    var disc=SET.boxDiscount||0, size=SET.boxSize||6, n=cartCount();
+    if(!disc) return 0;
+    var fullBoxes=Math.floor(n/size);
+    if(!fullBoxes) return 0;
+    // discount applies to the cheapest-ordered average — simplest: disc * (value of fullBoxes*size cupcakes at avg price)
+    var avg=cartSubtotal()/n;
+    return avg*size*fullBoxes*disc;
+  }
+  function syncCartBtn(){ var n=cartCount(); var b=$('#cartCount'); b.textContent=n; b.hidden=n===0; }
+
+  function renderCart(){
+    var items=Object.keys(cart);
+    var box=$('#cartItems'), empty=$('#cartEmpty'), foot=$('#cartFoot');
+    if(!items.length){ box.innerHTML=''; empty.hidden=false; foot.hidden=true; return; }
+    empty.hidden=true; foot.hidden=false;
+    box.innerHTML=items.map(function(i){ var f=FLAVORS[i]; return (
+      '<div class="citem">'+cupcake(f)+
+      '<div class="ci-nm"><b>'+f.name+'</b><span>'+money(f.price)+' each</span></div>'+
+      '<div class="qty"><button data-dec="'+i+'" aria-label="Less">−</button><b>'+cart[i]+'</b><button data-inc="'+i+'" aria-label="More">+</button></div>'+
+      '</div>'); }).join('');
+    var sub=cartSubtotal(), disc=boxDiscount();
+    $('#cartSubtotal').textContent=money(sub);
+    var saveRow=$('#cartSaveRow');
+    if(disc>0){ saveRow.hidden=false; $('#cartSave').textContent='-'+money(disc); } else saveRow.hidden=true;
+    $('#cartTotal').textContent=money(sub-disc);
+    $('#coTotal').textContent=money(sub-disc);
+  }
+
+  // ---- drawer ----
+  var drawer=$('#drawer'), dbg=$('#drawerBg');
+  function openDrawer(){ drawer.classList.add('open'); dbg.classList.add('show'); drawer.setAttribute('aria-hidden','false'); showCart(); }
+  function closeDrawer(){ drawer.classList.remove('open'); dbg.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); }
+  function showCart(){ $('#cartBody').hidden=false; $('#cartFoot').hidden=(cartCount()===0); $('#checkoutBody').hidden=true; $('#doneBody').hidden=true; $('#drawerTitle').textContent='Your bag'; }
+  function showCheckout(){ if(!cartCount())return; renderCart(); $('#cartBody').hidden=true; $('#cartFoot').hidden=true; $('#checkoutBody').hidden=false; $('#doneBody').hidden=true; $('#drawerTitle').textContent='Checkout'; updatePayNote(); }
+  function showDone(msg){ $('#cartBody').hidden=true; $('#cartFoot').hidden=true; $('#checkoutBody').hidden=true; $('#doneBody').hidden=false; $('#drawerTitle').textContent='Thank you!'; $('#doneMsg').textContent=msg; }
+  function updatePayNote(){
+    var note=$('#payNote'), payBtn=$('#payBtn');
+    if(SET.payLink){ note.innerHTML='🔒 Secure checkout — you\'ll be taken to our payment page to finish.'; payBtn.hidden=false; }
+    else{ note.innerHTML='💛 Online card payment isn\'t switched on yet, so we\'ll take this as a <b>reserved order</b> and confirm your total by phone. (Staff: add a payment link in the admin to charge cards here.)'; payBtn.hidden=true; }
+  }
+
+  $('#cartBtn').addEventListener('click', openDrawer);
+  $('#closeDrawer').addEventListener('click', closeDrawer);
+  dbg.addEventListener('click', closeDrawer);
+  $('#toCheckout').addEventListener('click', showCheckout);
+  $('#backToCart').addEventListener('click', showCart);
+  $('#doneClose').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrawer(); });
+
+  document.addEventListener('click', function(e){
+    var inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]');
+    if(inc){ var i=inc.getAttribute('data-inc'); setQty(i,(cart[i]||0)+1); }
+    if(dec){ var j=dec.getAttribute('data-dec'); setQty(j,(cart[j]||0)-1); }
+    var order=e.target.closest('[data-order]');
+    if(order){ addToCart(order.getAttribute('data-order'),1); openDrawer(); toast('Added to your bag 🧁'); }
+    var boxadd=e.target.closest('[data-boxadd]');
+    if(boxadd){ addFlavorToBox(+boxadd.getAttribute('data-boxadd')); }
+    var slot=e.target.closest('[data-slot]');
+    if(slot){ removeSlot(+slot.getAttribute('data-slot')); }
+  });
+
+  // checkout submit
+  $('#checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(SET.payLink){ window.open(SET.payLink,'_blank','noopener'); showDone('We\'ve opened our secure payment page in a new tab. Finish there and we\'ll start piping! If it didn\'t open, call us and we\'ll sort it.'); }
+    else{ placeReservation(); }
+    cart={}; syncCartBtn();
+  });
+  $('#reservePay').addEventListener('click', function(){
+    var f=$('#checkoutForm'); if(!f.reportValidity()) return;
+    placeReservation(); cart={}; syncCartBtn();
+  });
+  function placeReservation(){ showDone('Your order is reserved. We\'ll text '+($('#co-phone').value||'you')+' to confirm the total and your '+($('#co-fulfil').value||'pickup').toLowerCase()+' time.'); if(!reduce) burst(); }
+
+  // ---- hero / marquee / reel ----
+  $('#track').innerHTML = (function(){ var m=['Real butter','Vanilla bean','Hand-piped daily','Small batches','No shortcuts','Free sprinkles for kids','Baked this morning']; var one=m.map(function(t){return '<span>'+t+'</span><b>✦</b>';}).join(''); return one+one; })();
+  (function(){ var imgs=''; for(var k=1;k<=8;k++){ imgs+='<img class="reel-photo" loading="lazy" src="assets/reel/'+k+'.jpg" alt="Buttercream Club cupcakes">'; } $('#reelTrack').innerHTML=imgs+imgs; })();
+
+  // ---- renderers (depend on live content) ----
+  function tagsHTML(f){
+    var t=(f.tag||[]).map(function(x){var m=TAGMAP[x];return m?'<span class="tag '+m[0]+'">'+m[1]+'</span>':'';}).join('');
+    if(f.soldout) t='<span class="tag sold">Sold out</span>'+t;
+    return t;
+  }
+  function renderFlavors(){
+    $('#heroCake').innerHTML = cupcake(FLAVORS[4]||FLAVORS[0]);
+    $('#storyArt').innerHTML = [0,2,4,7].map(function(i){return FLAVORS[i]?cupcake(FLAVORS[i]):'';}).join('');
+    $('#flavorGrid').innerHTML = FLAVORS.map(function(f,i){
+      var t=tagsHTML(f);
+      var acts = f.soldout
+        ? '<button class="btn btn-cream" disabled>Sold out</button>'
+        : '<button class="btn btn-pink" data-order="'+i+'">Order now</button><button class="add-mini" data-boxadd="'+i+'">+ Box</button>';
+      return '<article class="flavor'+(f.soldout?' sold':'')+'">'+
+        (t?'<div class="tags">'+t+'</div>':'')+
+        '<div class="cake-wrap">'+cupcake(f)+'</div>'+
+        '<h3>'+f.name+'</h3><div class="desc">'+f.desc+'</div>'+
+        '<div class="price">'+money(f.price)+' <small>each</small></div>'+
+        '<div class="acts">'+acts+'</div></article>';
+    }).join('');
+    // mini quick-order (first 4 available)
+    $('#miniGrid').innerHTML = FLAVORS.filter(function(f){return !f.soldout;}).slice(0,4).map(function(f){
+      var i=FLAVORS.indexOf(f);
+      return '<div class="pick"><div style="height:50px">'+cupcake(f)+'</div><div class="nm"><b>'+f.name+'</b><span>'+money(f.price)+'</span></div><button class="add-mini" data-order="'+i+'">Order</button></div>';
+    }).join('');
+    // box picker
+    $('#pickList').innerHTML = FLAVORS.map(function(f,i){
+      if(f.soldout) return '';
+      return '<div class="pick">'+cupcake(f)+'<div class="nm"><b>'+f.name+'</b><span>'+money(f.price)+'</span></div><button class="add-mini" data-boxadd="'+i+'">Add</button></div>';
+    }).join('');
+    renderBox();
+  }
+  function renderSettings(){
+    document.title = SET.shopName+' — Hand-piped cupcakes';
+    $('#heroBlurb').textContent = SET.blurb;
+    $('#phone').textContent = SET.phone;
+    $('#addrLine').textContent = SET.address;
+    $('#shopTitle').textContent = (SET.shopName||'Our')+' shop';
+    $('#boxIntro').textContent = 'Mix and match any '+(SET.boxSize||6)+'. Club price knocks '+Math.round((SET.boxDiscount||0)*100)+'% off a full box — fill it up and the confetti is on us.';
+    $('#hoursList').innerHTML = (SET.hours||[]).map(function(h){return '<li><span>'+h.d+'</span><span class="cl">'+h.h+'</span></li>';}).join('');
+    document.querySelectorAll('#brandName').forEach(function(b){ b.childNodes[b.childNodes.length-1].nodeValue=' '+SET.shopName; });
+  }
+
+  // ---- reviews ----
+  var REVIEWS=[
+    {t:"I came in for one and left with a dozen. The salted caramel ruined every other cupcake for me, respectfully.", n:'Mara Quinn', w:'Regular since 2021', c:'#FF4F87'},
+    {t:"Ordered a box for the office and became an instant legend. The red velvet disappeared in four minutes.", n:'Dapo Ade', w:'Office hero', c:'#49C6A2'},
+    {t:"My daughter now calls Saturdays 'cupcake day'. The free sprinkles are a dangerous, wonderful idea.", n:'Lena Ford', w:'Mum of one sugar gremlin', c:'#8A6BE6'}
+  ];
+  $('#reviews').innerHTML = REVIEWS.map(function(r){ return '<div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>“'+r.t+'”</p><div class="who"><span class="avatar" style="background:'+r.c+'">'+r.n[0]+'</span><span><b>'+r.n+'</b><span>'+r.w+'</span></span></div></div>'; }).join('');
+
+  // ---- build-a-box ----
+  var box=[];
+  function renderBox(){
+    var SIZE=SET.boxSize||6, html='';
+    if(box.length>SIZE) box=box.slice(0,SIZE);
+    for(var i=0;i<SIZE;i++){
+      if(box[i]!=null && FLAVORS[box[i]] && !FLAVORS[box[i]].soldout){ html+='<div class="slot full" data-slot="'+i+'" title="Remove">'+cupcake(FLAVORS[box[i]])+'<span class="x" aria-hidden="true">✕</span></div>'; }
+      else { box[i]=(box[i]!=null?box[i]:null); html+='<div class="slot" aria-hidden="true"><span class="plus">+</span></div>'; }
+    }
+    $('#slots').innerHTML=html;
+    var filled=box.filter(function(x){return x!=null;});
+    var subtotal=filled.reduce(function(s,i){return s+FLAVORS[i].price;},0);
+    var full=filled.length===SIZE;
+    var total=full?subtotal*(1-(SET.boxDiscount||0)):subtotal;
+    $('#boxPrice').textContent=money(total);
+    $('#boxCount').textContent=filled.length?filled.length+' cupcake'+(filled.length>1?'s':''):'Empty box';
+    $('#boxSave').innerHTML=full?'CLUB PRICE · you save '+money(subtotal-total):'&nbsp;';
+    $('#boxSub').textContent=full?"That's a full box — gorgeous.":filled.length+' of '+SIZE+' picked — room for more!';
+    var btn=$('#addBox'); btn.disabled=filled.length===0; btn.textContent=full?'Add box to bag 🎉':'Add box to bag';
+  }
+  function addFlavorToBox(i){
+    var SIZE=SET.boxSize||6, filled=box.filter(function(x){return x!=null;}).length;
+    if(filled>=SIZE){ toast("Your box is full — "+SIZE+"'s the sweet spot!"); return; }
+    for(var k=0;k<SIZE;k++){ if(box[k]==null){ box[k]=i; break; } }
+    renderBox();
+    if(box.filter(function(x){return x!=null;}).length===SIZE){ if(!reduce) burst(); toast('Box complete — confetti time! 🎉'); }
+  }
+  function removeSlot(i){ box[i]=null; renderBox(); }
+  $('#surprise').addEventListener('click', function(){
+    var SIZE=SET.boxSize||6, avail=FLAVORS.map(function(f,i){return i;}).filter(function(i){return !FLAVORS[i].soldout;});
+    box=[]; for(var i=0;i<SIZE;i++){ box.push(avail[Math.floor(Math.random()*avail.length)]); }
+    renderBox(); if(!reduce) burst(); toast('A little chaos, a lot of joy 🎲');
+  });
+  $('#addBox').addEventListener('click', function(){
+    var filled=box.filter(function(x){return x!=null;});
+    if(!filled.length) return;
+    filled.forEach(function(i){ addToCart(i,1); });
+    box=[]; renderBox(); openDrawer(); toast('Box added to your bag!');
+  });
+
+  // ---- confetti ----
+  var cv=$('#confetti'), ctx=cv.getContext('2d'), parts=[], raf=null;
+  function fit(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  fit(); addEventListener('resize', fit);
+  function burst(){
+    if(reduce) return;
+    var ox=innerWidth/2, oy=innerHeight/2;
+    var sl=$('#slots'); if(sl){ var r=sl.getBoundingClientRect(); if(r.width){ ox=r.left+r.width/2; oy=r.top+r.height/2; } }
+    for(var i=0;i<90;i++){ var a=Math.random()*Math.PI*2, sp=Math.random()*9+3; parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,r:Math.random()*5+3,c:SPRINKLES[i%SPRINKLES.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0,max:70+Math.random()*30}); }
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  function tick(){ ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=parts.length-1;i>=0;i--){ var p=parts[i]; p.life++; p.vy+=0.22; p.x+=p.vx; p.y+=p.vy; p.vx*=.99; p.rot+=p.vr;
+      var al=Math.max(0,1-p.life/p.max); ctx.save(); ctx.globalAlpha=al; ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore();
+      if(p.life>=p.max) parts.splice(i,1); }
+    if(parts.length) raf=requestAnimationFrame(tick); else { raf=null; ctx.clearRect(0,0,cv.width,cv.height); }
+  }
+
+  // ---- counter ----
+  var counted=false;
+  function countUp(){ if(counted)return; counted=true; var el=$('#s1'), target=128450, start=performance.now(), dur=1600;
+    function step(t){ var k=Math.min(1,(t-start)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.floor(e*target).toLocaleString(); if(k<1)requestAnimationFrame(step); else el.textContent=target.toLocaleString()+'+'; } requestAnimationFrame(step); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)countUp();});},{threshold:.4}).observe($('#s1')); } else countUp();
+
+  // ---- nav ----
+  var burger=$('#burger'), links=$('#navLinks');
+  burger.addEventListener('click', function(){ var o=links.classList.toggle('open'); burger.setAttribute('aria-expanded',o?'true':'false'); });
+  links.addEventListener('click', function(e){ if(e.target.tagName==='A'){ links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); } });
+
+  // ---- toast ----
+  var toastEl=$('#toast'), tT; function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(tT); tT=setTimeout(function(){toastEl.classList.remove('show');},2600); }
+
+  // ---- share ----
+  function shareURL(){ return location.href.split('#')[0]; }
+  function wireShare(){
+    var url=shareURL(), msg=SET.shopName+' — '+SET.tagline, e=encodeURIComponent;
+    $('#sh-wa').href='https://wa.me/?text='+e(msg+' '+url);
+    $('#sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+e(url);
+    $('#sh-x').href='https://twitter.com/intent/tweet?text='+e(msg)+'&url='+e(url);
+    $('#sh-mail').href='mailto:?subject='+e(msg)+'&body='+e('Thought you\'d love these cupcakes:\n'+url);
+  }
+  $('#sh-copy').addEventListener('click', function(){ var u=shareURL(); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){toast('Link copied 🔗');},function(){toast(u);}); } else toast(u); });
+
+  // ---- misc ----
+  $('#copyPhone').addEventListener('click', function(){ var num=$('#phone').textContent.trim(); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(num).then(function(){toast('Number copied 📋');},function(){toast(num);}); } else toast(num); });
+  $('#newsForm').addEventListener('submit', function(e){ e.preventDefault(); this.reset(); toast("You're in the Club! 🧁 Check your inbox."); });
+  try{ $('#co-date').value=new Date(Date.now()+86400000).toISOString().slice(0,10); }catch(e){}
+
+  // ---- boot: defaults first, then live content ----
+  renderSettings(); renderFlavors(); wireShare();
+  Promise.all([window.BCSync.get('settings'), window.BCSync.get('flavors')]).then(function(res){
+    if(res[0] && typeof res[0]==='object') SET=Object.assign(SET,res[0]);
+    if(Array.isArray(res[1]) && res[1].length) FLAVORS=res[1];
+    renderSettings(); renderFlavors(); wireShare(); renderCart();
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
