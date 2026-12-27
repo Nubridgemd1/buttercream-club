@@ -26,34 +26,34 @@
   .btn{font-family:var(--fd);font-weight:600;border:none;cursor:pointer;border-radius:999px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.98rem;transition:transform .15s}
   .btn:active{transform:scale(.96)} .btn:hover{transform:translateY(-2px)}
   .btn-pink{background:var(--berry);color:#fff}.btn-cream{background:#fff;color:var(--cocoa)}.btn-gold{background:var(--gold);color:#3a2a08}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;padding-block:44px 64px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding-block:44px 64px}
   .card{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--cream2);cursor:zoom-in}
+  .fprev{width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--cream2);position:relative;cursor:zoom-in}
+  .fprev .fl{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(var(--s));transform-origin:top center}
   .card .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:10px}
   .card .ttl{font-family:var(--fd);font-weight:600;font-size:1.05rem}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row{display:flex;gap:8px}
   .mini{flex:1;min-width:0;justify-content:center;border:none;cursor:pointer;border-radius:12px;padding:10px;font-family:var(--fd);font-weight:600;color:#fff;font-size:.86rem;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:transform .15s}
-  .mini:hover{transform:translateY(-2px)}
-  .m-dl{background:var(--cocoa)} .m-share{background:var(--berry)}
+  .mini:hover{transform:translateY(-2px)} .m-dl{background:var(--cocoa)} .m-share{background:var(--berry)}
   .chips{display:flex;gap:7px;flex-wrap:wrap}
   .chip{border:none;cursor:pointer;border-radius:999px;padding:7px 12px;font-family:var(--fb);font-weight:700;font-size:.78rem;color:#fff;text-decoration:none;transition:transform .15s}
-  .chip:hover{transform:translateY(-1px)}
-  .c-wa{background:#25D366;color:#063a24}.c-pin{background:#E60023}.c-fb{background:#1877F2}.c-x{background:#111}.c-copy{background:#fff;color:var(--cocoa);border:1.5px solid var(--line)}
+  .chip:hover{transform:translateY(-1px)} .c-wa{background:#25D366;color:#063a24}.c-pin{background:#E60023}.c-fb{background:#1877F2}.c-x{background:#111}.c-copy{background:#fff;color:var(--cocoa);border:1.5px solid var(--line)}
   .note{background:var(--cream2);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 10px;font-weight:600;color:var(--cocoa);font-size:.92rem}
   footer{text-align:center;color:var(--cocoa2);font-weight:600;padding:26px 16px 40px;font-size:.88rem}
   footer a{color:var(--berry-dk)}
   .lb{position:fixed;inset:0;background:rgba(26,14,12,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .lb.show{display:flex}.lb img{max-width:94vw;max-height:92vh;border-radius:12px;box-shadow:var(--shadow)}
-  .lb .x{position:fixed;top:14px;right:20px;color:#fff;font-size:34px;cursor:pointer}
+  .lb.show{display:flex}.lb .fl{transform:scale(var(--ls));transform-origin:center}
+  .lb .x{position:fixed;top:14px;right:20px;color:#fff;font-size:34px;cursor:pointer;z-index:2}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--cocoa);color:#fff;font-family:var(--fd);font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);z-index:60;transition:transform .3s;max-width:90vw}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  #flStage{position:fixed;left:-20000px;top:0}
 </style>
 </head>
 <body>
 <div class="hero">
   <div class="brand">Buttercream Club</div>
   <h1>The Flyer Kit</h1>
-  <p>Ten ready-to-post flyers (1080×1350). Download them, or share straight to any platform — the whole kit works on your phone.</p>
+  <p>Ten ready-to-post flyers. Download them, or share straight to any platform — the whole kit works on your phone.</p>
   <div class="tools">
     <a class="btn btn-pink" href="../index.html">← Back to the shop</a>
     <button class="btn btn-gold" id="shareKit">🔗 Share this kit</button>
@@ -61,87 +61,75 @@
 </div>
 
 <div class="wrap">
-  <div class="note" id="tipMobile">💡 <b>On your phone</b>, tap <b>Share</b> on any flyer to send the actual image straight to Instagram, TikTok, WhatsApp or anywhere. On a computer, tap <b>Download</b> then upload it in the app.</div>
+  <div class="note">💡 <b>On your phone</b>, tap <b>Share</b> on any flyer to send the image straight to Instagram, TikTok, WhatsApp or anywhere. On a computer, tap <b>Download</b> then upload it in the app.</div>
   <div class="grid" id="grid"></div>
 </div>
 
-<footer>Buttercream Club · <a href="../index.html">buttercreamclub.com</a> · Save a flyer, post it, make someone's day 🧁</footer>
+<footer>Buttercream Club · <a href="../index.html">the shop</a> · Save a flyer, post it, make someone's day 🧁</footer>
 
-<div class="lb" id="lb"><span class="x" id="lbx">✕</span><img id="lbimg" alt="Flyer"></div>
+<div class="lb" id="lb"><span class="x" id="lbx">✕</span><div id="lbwrap"></div></div>
+<div id="flStage"></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../assets/bc-sync.js"></script>
+<script src="../assets/bc-cupcake.js"></script>
+<script src="../assets/bc-data.js"></script>
+<script src="../assets/bc-flyers.js"></script>
 <script>
 (function(){
+  window.BC_FLYER_BASE='../';
   var $=function(s){return document.querySelector(s);};
-  var base=location.href.replace(/[^/]*$/,''); // folder URL
-  var FLYERS=[
-    ['01','Small cakes, big joy','Small cakes, big joy. 🧁 Hand-piped cupcakes, baked fresh every morning at Buttercream Club.'],
-    ['02','Eight flavors','Eight flavors, zero shortcuts. Which one are you starting with? 🧁'],
-    ['03','Build a box of six','Build a box of six — mix & match any flavors and save 10% on a full box. 🎁'],
-    ['04','New: Salted Caramel','Now piping: Salted Caramel Swirl. Brown-butter cake, flaky salt, pure joy. 😍'],
-    ['05','Fresh every morning','Baked fresh every single morning. Real butter, real vanilla bean. 🧈'],
-    ['06','The sweetest gift','The sweetest little gift — boxes of 6 & 12 for every celebration. 🎀'],
-    ['07','Five-star crumb','“I came in for one and left with a dozen.” ⭐⭐⭐⭐⭐ Come see why.'],
-    ['08','Come say hi','Open 7 days on Maple Lane. Come say hi (and grab a cupcake). 💛'],
-    ['09','Join the Club','Join the Club for a monthly flavor drop + a secret discount. 🧁'],
-    ['10','Order ahead','Birthdays, weddings, office treats — order ahead and we’ll pipe to order. 🎉']
-  ];
-  var TAGS=' #cupcakes #bakery #buttercreamclub #freshbaked';
+  var S=Object.assign({},window.BC_DEFAULTS.settings), FL=window.BC_DEFAULTS.flavors.map(function(f){return Object.assign({},f);});
+  var FLYERS=window.BC_FLYERS_DEFAULT.map(function(f){return Object.assign({},f);});
+  var shopURL='https://nubridgemd1.github.io/buttercream-club/';
+  var st=document.createElement('style'); st.textContent=window.bcFlyerCSS; document.head.appendChild(st);
 
-  function imgURL(id){ return base+'flyer-'+id+'.jpg'; }
-  var shopURL=base.replace(/flyers\/$/,'');
+  var tT; function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},2500);}
+  function title(f){ return (window.BC_FLYER_TITLES&&window.BC_FLYER_TITLES[f.id])||'Flyer'; }
+  function cap(i){ var f=FLYERS[i]; return (f.h1+' '+(f.h2||'')).trim()+' 🧁 '+(f.sub||'')+'\n#cupcakes #bakery #buttercreamclub\n'+shopURL; }
 
-  $('#grid').innerHTML=FLYERS.map(function(f){
-    var u=imgURL(f[0]);
-    return '<div class="card">'+
-      '<img loading="lazy" src="flyer-'+f[0]+'.jpg" alt="'+f[1]+' flyer" data-zoom="flyer-'+f[0]+'.jpg">'+
-      '<div class="body">'+
-        '<div class="ttl">'+f[1]+'</div>'+
-        '<div class="row">'+
-          '<a class="mini m-dl" href="flyer-'+f[0]+'.jpg" download="buttercream-flyer-'+f[0]+'.jpg">⬇ Download</a>'+
-          '<button class="mini m-share" data-share="'+f[0]+'">📲 Share</button>'+
-        '</div>'+
-        '<div class="chips">'+
-          '<a class="chip c-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(f[2]+' '+shopURL)+'">WhatsApp</a>'+
-          '<a class="chip c-pin" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/button/?url='+encodeURIComponent(shopURL)+'&media='+encodeURIComponent(u)+'&description='+encodeURIComponent(f[2])+'">Pinterest</a>'+
-          '<a class="chip c-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shopURL)+'">Facebook</a>'+
-          '<a class="chip c-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(f[2])+'&url='+encodeURIComponent(shopURL)+'">X</a>'+
-          '<button class="chip c-copy" data-cap="'+f[0]+'">⧉ Caption</button>'+
-        '</div>'+
-      '</div></div>';
-  }).join('');
+  function render(){
+    $('#grid').innerHTML=FLYERS.map(function(f,i){ var e=encodeURIComponent, c=cap(i);
+      return '<div class="card">'+
+        '<div class="fprev" data-zoom="'+i+'" style="--s:0"><div class="fl" id="pv'+i+'"></div></div>'+
+        '<div class="body"><div class="ttl">'+title(f)+'</div>'+
+          '<div class="row"><button class="mini m-dl" data-dl="'+i+'">⬇ Download</button><button class="mini m-share" data-sh="'+i+'">📲 Share</button></div>'+
+          '<div class="chips">'+
+            '<a class="chip c-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+e(c)+'">WhatsApp</a>'+
+            '<a class="chip c-pin" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/button/?url='+e(shopURL)+'&description='+e(c)+'">Pinterest</a>'+
+            '<a class="chip c-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+e(shopURL)+'">Facebook</a>'+
+            '<a class="chip c-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+e(c)+'&url='+e(shopURL)+'">X</a>'+
+            '<button class="chip c-copy" data-cap="'+i+'">⧉ Caption</button>'+
+          '</div></div></div>';
+    }).join('');
+    FLYERS.forEach(function(f,i){ var n=$('#pv'+i); n.innerHTML=window.bcFlyerHTML(f,S,FL); });
+    scalePreviews();
+  }
+  function scalePreviews(){ FLYERS.forEach(function(_,i){ var box=$('#pv'+i).parentElement; var s=box.clientWidth/1080; box.style.setProperty('--s',s); }); }
+  addEventListener('resize', scalePreviews);
 
-  var tT; function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},2600);}
-  function cap(id){ var f=FLYERS.find(function(x){return x[0]===id;}); return (f?f[2]:'')+TAGS+'\n'+shopURL; }
+  function renderFull(i){ var s=$('#flStage'); s.innerHTML='<div class="fl" id="flfull">'+window.bcFlyerHTML(FLYERS[i],S,FL)+'</div>'; return $('#flfull'); }
+  function snap(n){ return html2canvas(n,{width:1080,height:1350,scale:1,useCORS:true,backgroundColor:null,logging:false}); }
 
-  document.addEventListener('click', function(e){
-    var z=e.target.closest('[data-zoom]');
-    if(z){ $('#lbimg').src=z.getAttribute('data-zoom'); $('#lb').classList.add('show'); return; }
-    var cp=e.target.closest('[data-cap]');
-    if(cp){ var t=cap(cp.getAttribute('data-cap')); if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Caption copied ⧉');},function(){toast('Copy failed');});} else toast('Copy not supported'); return; }
-    var sh=e.target.closest('[data-share]');
-    if(sh){ shareFlyer(sh.getAttribute('data-share')); return; }
+  document.addEventListener('click', function(ev){
+    var dl=ev.target.closest('[data-dl]'); if(dl){ var i=+dl.getAttribute('data-dl'); toast('Rendering…'); var n=renderFull(i); setTimeout(function(){ snap(n).then(function(c){ var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='buttercream-'+FLYERS[i].id+'.png'; a.click(); toast('Downloaded'); }).catch(function(){toast('Try again');}); },120); return; }
+    var sh=ev.target.closest('[data-sh]'); if(sh){ var j=+sh.getAttribute('data-sh'); toast('Preparing…'); var m=renderFull(j); setTimeout(function(){ snap(m).then(function(c){ c.toBlob(function(b){ var file=new File([b],'buttercream-'+FLYERS[j].id+'.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text:cap(j)}).catch(function(){}); } else { var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=file.name; a.click(); toast('Saved — upload it to your app'); } }); }).catch(function(){toast('Try again');}); },120); return; }
+    var cp=ev.target.closest('[data-cap]'); if(cp){ var t=cap(+cp.getAttribute('data-cap')); if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('Caption copied');});} return; }
+    var z=ev.target.closest('[data-zoom]'); if(z){ var k=+z.getAttribute('data-zoom'); var lb=$('#lb'); var vw=Math.min(innerWidth-40,520); $('#lbwrap').innerHTML='<div class="fl">'+window.bcFlyerHTML(FLYERS[k],S,FL)+'</div>'; lb.style.setProperty('--ls', Math.min((innerHeight-40)/1350,(vw)/1080)); lb.classList.add('show'); return; }
   });
   $('#lbx').addEventListener('click',function(){$('#lb').classList.remove('show');});
   $('#lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+  $('#shareKit').addEventListener('click', function(){ if(navigator.share){ navigator.share({title:'Buttercream Club — Flyer Kit',text:'Ready-to-post cupcake flyers 🧁',url:location.href}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(location.href); toast('Kit link copied 🔗'); } });
 
-  function shareFlyer(id){
-    var url='flyer-'+id+'.jpg', text=cap(id);
-    if(navigator.canShare){
-      fetch(url).then(function(r){return r.blob();}).then(function(b){
-        var file=new File([b],'buttercream-flyer-'+id+'.jpg',{type:'image/jpeg'});
-        if(navigator.canShare({files:[file]})){ return navigator.share({files:[file],text:text}); }
-        return navigator.share({text:text,url:shopURL});
-      }).catch(function(){ fallbackShare(id); });
-    } else fallbackShare(id);
-  }
-  function fallbackShare(id){ var a=document.createElement('a'); a.href='flyer-'+id+'.jpg'; a.download='buttercream-flyer-'+id+'.jpg'; a.click(); toast('Downloaded — now upload it to your app'); }
-
-  $('#shareKit').addEventListener('click', function(){
-    if(navigator.share){ navigator.share({title:'Buttercream Club — Flyer Kit',text:'Ready-to-post cupcake flyers 🧁',url:location.href}).catch(function(){}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(location.href); toast('Kit link copied 🔗'); }
-    else toast(location.href);
-  });
+  render();
+  // live content (shows admin edits once Supabase sync is on)
+  Promise.all([window.BCSync.get('settings'),window.BCSync.get('flavors'),window.BCSync.get('flyers_content')]).then(function(r){
+    if(r[0]&&typeof r[0]==='object') S=Object.assign(S,r[0]);
+    if(Array.isArray(r[1])&&r[1].length) FL=r[1];
+    if(Array.isArray(r[2])){ r[2].forEach(function(s){ var b=FLYERS.find(function(x){return x.id===s.id;}); if(b) Object.assign(b,s); }); }
+    render();
+  }).catch(function(){});
 })();
 </script>
 </body>

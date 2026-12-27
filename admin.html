@@ -66,6 +66,17 @@
   .muted{color:var(--cocoa2);font-weight:600;font-size:.88rem}
   .save-row{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--cream) 40%);padding:16px 0;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   @media(max-width:620px){.row,.row3{grid-template-columns:1fr}.flav{grid-template-columns:1fr}.flav .prev{height:140px}}
+  /* flyers editor */
+  .fcard{display:grid;grid-template-columns:286px 1fr;gap:18px;align-items:start;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;background:#fff}
+  .fprev{width:270px;height:337px;overflow:hidden;border-radius:12px;border:2px solid var(--line);background:var(--cream2);flex:none}
+  .fprev .fl{transform:scale(.25);transform-origin:top left}
+  .fbtns{display:flex;gap:8px;margin-top:10px}
+  .fbtns .btn{flex:1;justify-content:center;padding:10px}
+  .fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .fchip{border:none;cursor:pointer;border-radius:999px;padding:6px 11px;font-family:var(--fb);font-weight:700;font-size:.74rem;color:#fff;text-decoration:none}
+  .fw-wa{background:#25D366;color:#063a24}.fw-pin{background:#E60023}.fw-fb{background:#1877F2}.fw-x{background:#111}.fw-cp{background:#fff;color:var(--cocoa);border:1.5px solid var(--line)}
+  #flStage{position:fixed;left:-20000px;top:0}
+  @media(max-width:620px){.fcard{grid-template-columns:1fr;justify-items:center}.fcard .fedit{width:100%}}
 </style>
 </head>
 <body>
@@ -93,6 +104,7 @@
     <div id="syncBanner"></div>
     <div class="tabs">
       <button class="tab on" data-t="flavors">Cupcakes &amp; prices</button>
+      <button class="tab" data-t="flyers">Flyers</button>
       <button class="tab" data-t="shop">Shop details</button>
       <button class="tab" data-t="pay">Payments &amp; access</button>
     </div>
@@ -105,6 +117,16 @@
       <div class="save-row">
         <button class="btn btn-cream" onclick="ADMIN.resetFlavors()">Reset to defaults</button>
         <button class="btn btn-pink" onclick="ADMIN.saveFlavors()">Save cupcakes</button>
+      </div>
+    </div>
+
+    <!-- FLYERS -->
+    <div class="panel" id="p-flyers">
+      <p class="muted">Edit the words on any flyer and pick its photo — the preview updates as you type. <b>Download</b> a PNG or <b>Share</b> straight to any app. Saving also updates your public flyer kit.</p>
+      <div id="flyerEditor"></div>
+      <div class="save-row">
+        <button class="btn btn-cream" onclick="ADMIN.resetFlyers2()">Reset flyers</button>
+        <button class="btn btn-pink" onclick="ADMIN.saveFlyers2()">Save flyers</button>
       </div>
     </div>
 
@@ -165,11 +187,14 @@
   </div>
 </div>
 
+<div id="flStage"></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="assets/bc-sync.js"></script>
 <script src="assets/bc-cupcake.js"></script>
 <script src="assets/bc-data.js"></script>
+<script src="assets/bc-flyers.js"></script>
 <script>
 window.ADMIN=(function(){
   "use strict";
@@ -194,12 +219,14 @@ window.ADMIN=(function(){
   // ---- load live content ----
   function boot(){
     renderSyncBanner();
-    Promise.all([window.BCSync.get('settings'),window.BCSync.get('flavors')]).then(function(r){
+    FLYERS2=mergeFlyers(null);
+    Promise.all([window.BCSync.get('settings'),window.BCSync.get('flavors'),window.BCSync.get('flyers_content')]).then(function(r){
       if(r[0]&&typeof r[0]==='object') SET=Object.assign(SET,r[0]);
       if(Array.isArray(r[1])&&r[1].length) FLAVORS=r[1];
-      fillSettings(); renderFlavors();
+      FLYERS2=mergeFlyers(r[2]);
+      fillSettings(); renderFlavors(); renderFlyers2();
     });
-    fillSettings(); renderFlavors();
+    fillSettings(); renderFlavors(); renderFlyers2();
   }
   function renderSyncBanner(){
     var on=window.BCSync.configured();
@@ -294,7 +321,51 @@ window.ADMIN=(function(){
 
   function changePass(){ var n=$('#f_newpass').value.trim(); if(n.length<6){toast('Use at least 6 characters');return;} try{localStorage.setItem(PASS_KEY,n);}catch(e){} $('#f_newpass').value=''; toast('Passcode updated on this device'); }
 
-  return { lock:lock, saveSettings:saveSettings, saveFlavors:saveFlavors, resetFlavors:resetFlavors, addFlavor:addFlavor, delFlavor:delFlavor, addHour:addHour, delHour:delHour, changePass:changePass };
+  // ---- flyers editor ----
+  var FLYERS2=[];
+  var REEL=['','1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg'];
+  function dfFlyers(){ return window.BC_FLYERS_DEFAULT.map(function(f){return Object.assign({},f);}); }
+  function mergeFlyers(saved){ var base=dfFlyers(); if(Array.isArray(saved)){ saved.forEach(function(s){ var b=base.find(function(x){return x.id===s.id;}); if(b) Object.assign(b,s); }); } return base; }
+  function fField(i,k,label,val){ if(val===undefined) return ''; return '<div class="field"><label>'+label+'</label><input data-fi="'+i+'" data-fk="'+k+'" value="'+esc(val)+'"></div>'; }
+  function renderFlyers2(){
+    if(!document.getElementById('flStyle')){ var st=document.createElement('style'); st.id='flStyle'; st.textContent=window.bcFlyerCSS; document.head.appendChild(st); }
+    var box=document.getElementById('flyerEditor');
+    box.innerHTML=FLYERS2.map(function(f,i){
+      var title=(window.BC_FLYER_TITLES&&window.BC_FLYER_TITLES[f.id])||('Flyer '+(i+1));
+      var photoSel=(f.photo!==undefined)?'<div class="field"><label>Photo</label><select data-fi="'+i+'" data-fk="photo">'+REEL.map(function(p){return '<option value="'+p+'" '+(p===f.photo?'selected':'')+'>'+(p?('Photo '+p.replace('.jpg','')):'— none —')+'</option>';}).join('')+'</select></div>':'';
+      return '<div class="fcard">'+
+        '<div><div class="fprev"><div class="fl" id="flnode'+i+'"></div></div>'+
+          '<div class="fbtns"><button class="btn btn-cream" onclick="ADMIN.dlFlyer2('+i+')">⬇ Download</button><button class="btn btn-pink" onclick="ADMIN.shareFlyer2('+i+')">📲 Share</button></div>'+
+          '<div class="fchips">'+
+            '<a class="fchip fw-wa" id="flwa'+i+'" target="_blank" rel="noopener">WhatsApp</a>'+
+            '<a class="fchip fw-pin" id="flpin'+i+'" target="_blank" rel="noopener">Pinterest</a>'+
+            '<a class="fchip fw-fb" id="flfb'+i+'" target="_blank" rel="noopener">Facebook</a>'+
+            '<a class="fchip fw-x" id="flx'+i+'" target="_blank" rel="noopener">X</a>'+
+            '<button class="fchip fw-cp" onclick="ADMIN.copyCap2('+i+')">⧉ Caption</button>'+
+          '</div></div>'+
+        '<div class="fedit"><div class="ttl" style="font-family:var(--fd);font-weight:600;font-size:1.05rem;margin-bottom:8px">'+title+'</div>'+
+          fField(i,'eyebrow','Eyebrow (small label)',f.eyebrow)+fField(i,'h1','Headline',f.h1)+fField(i,'h2','Accent line',f.h2)+
+          fField(i,'sub','Subtext',f.sub)+fField(i,'cta','Button / banner',f.cta)+photoSel+
+        '</div></div>';
+    }).join('');
+    box.querySelectorAll('[data-fi]').forEach(function(el){ var ev=el.tagName==='SELECT'?'change':'input'; el.addEventListener(ev,function(){ FLYERS2[+el.dataset.fi][el.dataset.fk]=el.value; previewFlyer(+el.dataset.fi); }); });
+    FLYERS2.forEach(function(_,i){ previewFlyer(i); });
+  }
+  function previewFlyer(i){ var n=document.getElementById('flnode'+i); if(n) n.innerHTML=window.bcFlyerHTML(FLYERS2[i],SET,FLAVORS); updateFlyerLinks(i); }
+  function flyerCap(i){ var f=FLYERS2[i]; return (f.h1+' '+(f.h2||'')).trim()+' 🧁 '+(f.sub||'')+'\n#cupcakes #bakery #buttercreamclub'; }
+  function updateFlyerLinks(i){ var cap=flyerCap(i), url='https://nubridgemd1.github.io/buttercream-club/', e=encodeURIComponent, set=function(id,h){var a=document.getElementById(id);if(a)a.href=h;};
+    set('flwa'+i,'https://wa.me/?text='+e(cap+' '+url)); set('flpin'+i,'https://pinterest.com/pin/create/button/?url='+e(url)+'&description='+e(cap));
+    set('flfb'+i,'https://www.facebook.com/sharer/sharer.php?u='+e(url)); set('flx'+i,'https://twitter.com/intent/tweet?text='+e(cap)+'&url='+e(url)); }
+  function renderFull(i){ var s=document.getElementById('flStage'); s.innerHTML='<div class="fl" id="flfull">'+window.bcFlyerHTML(FLYERS2[i],SET,FLAVORS)+'</div>'; return document.getElementById('flfull'); }
+  function snap(n){ return html2canvas(n,{width:1080,height:1350,scale:1,useCORS:true,backgroundColor:null,logging:false}); }
+  function dlFlyer2(i){ toast('Rendering…'); var n=renderFull(i); setTimeout(function(){ snap(n).then(function(c){ var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='buttercream-'+FLYERS2[i].id+'.png'; a.click(); toast('Downloaded'); }).catch(function(){toast('Render failed');}); },120); }
+  function shareFlyer2(i){ toast('Preparing…'); var n=renderFull(i); setTimeout(function(){ snap(n).then(function(c){ c.toBlob(function(b){ var file=new File([b],'buttercream-'+FLYERS2[i].id+'.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text:flyerCap(i)}).catch(function(){}); } else { var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=file.name; a.click(); toast('Saved — upload it to your app'); } }); }).catch(function(){toast('Failed');}); },120); }
+  function copyCap2(i){ var t=flyerCap(i); if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('Caption copied');});} else toast(t); }
+  function saveFlyers2(){ toast('Saving…'); window.BCSync.set('flyers_content',FLYERS2).then(function(ok){ toast(ok?'Flyers saved — live on every device':'Saved on this device'); renderSyncBanner(); }); }
+  function resetFlyers2(){ FLYERS2=dfFlyers(); renderFlyers2(); window.BCSync.set('flyers_content',FLYERS2); toast('Flyers reset'); }
+
+  return { lock:lock, saveSettings:saveSettings, saveFlavors:saveFlavors, resetFlavors:resetFlavors, addFlavor:addFlavor, delFlavor:delFlavor, addHour:addHour, delHour:delHour, changePass:changePass,
+    dlFlyer2:dlFlyer2, shareFlyer2:shareFlyer2, copyCap2:copyCap2, saveFlyers2:saveFlyers2, resetFlyers2:resetFlyers2 };
 })();
 </script>
 </body>
